@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدارس الأندلس الخاصة – المرحلة الثانوية</title>
+<meta name="description" content="مدارس الأندلس الخاصة – كوستي. المرحلة الثانوية: تربية النشء وتميز النجاح. التسجيل مفتوح للعام الدراسي الجديد.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { cairo: ['Cairo','sans-serif'], tech: ['Orbitron','Cairo','sans-serif'] },
+      colors: {
+        night: '#070a2e', panel: '#10164f', panel2: '#171f6b',
+        neon: { blue: '#4d6bff', blue2: '#2a3fd6', sky: '#8fb0ff', pink: '#ff4da6', pink2: '#ff86c8' },
+        ink: '#eef0ff', mute: '#a9b0e8'
+      }
+    } }
+  }
+</script>
+<style>
+  :root { --bg:#070a2e; --panel:#10164f; --blue:#4d6bff; --blue2:#2a3fd6; --pink:#ff4da6; --pink2:#ff86c8; --ink:#eef0ff; --mute:#a9b0e8; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Cairo',sans-serif; color:var(--ink); background-color:var(--bg);
+    background-image:
+      linear-gradient(rgba(77,107,255,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,107,255,.10) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  /* خطوط مسح الشاشة (CRT) خفيفة */
+  body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:100;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0, rgba(255,255,255,.025) 1px, transparent 1px, transparent 3px); }
+  section[id], footer[id] { scroll-margin-top:130px; }
+
+  /* نافذة ريترو */
+  .win { background:var(--panel); border:2px solid var(--blue); border-radius:8px; box-shadow:6px 6px 0 var(--pink); overflow:hidden; }
+  .win.alt { border-color:var(--pink); box-shadow:6px 6px 0 var(--blue); }
+  .win-bar { display:flex; align-items:center; gap:6px; padding:6px 12px; font:700 11px 'Orbitron',sans-serif; letter-spacing:.08em; color:#fff;
+    background:linear-gradient(90deg,var(--blue2),var(--pink)); direction:ltr; }
+  .win-bar i { width:10px; height:10px; border-radius:50%; background:#fff; opacity:.9; display:inline-block; }
+  .win-bar i:nth-child(2){ opacity:.6 } .win-bar i:nth-child(3){ opacity:.35 }
+  .win-bar span { margin-inline-start:auto; margin-inline-end:0; }
+  .hover-pop { transition:transform .2s ease, box-shadow .2s ease; }
+  .hover-pop:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--pink); }
+  .win.alt.hover-pop:hover { box-shadow:9px 9px 0 var(--blue); }
+
+  /* أزرار */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font-weight:800; padding:.7rem 1.4rem; border-radius:6px; border:2px solid #fff;
+    transition:transform .15s ease, box-shadow .15s ease; cursor:pointer; }
+  .btn-pink { background:var(--pink); color:#070a2e; box-shadow:4px 4px 0 var(--blue); }
+  .btn-pink:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--blue); background:var(--pink2); }
+  .btn-ghost { background:transparent; color:#fff; border-color:var(--blue); box-shadow:4px 4px 0 var(--pink); }
+  .btn-ghost:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--pink); }
+
+  .tag { font:700 12px 'Orbitron',sans-serif; letter-spacing:.2em; color:var(--pink); direction:ltr; }
+  .glow-text { background:linear-gradient(90deg,var(--pink2),var(--pink) 40%,#8fb0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .h-shadow { text-shadow:3px 3px 0 var(--pink), 6px 6px 0 rgba(77,107,255,.55); }
+  .tech { font-family:'Orbitron','Cairo',sans-serif; }
+
+  .nav-link { position:relative; }
+  .nav-link.active { color:var(--pink); border-color:var(--pink); }
+  .nav-link.active::before { content:'▸ '; }
+  .nav-scroll::-webkit-scrollbar { display:none; } .nav-scroll { scrollbar-width:none; }
+
+  /* شمس ريترو + أرضية شبكية */
+  .sun { position:absolute; width:340px; height:340px; border-radius:50%; background:linear-gradient(180deg,var(--pink2) 0%,var(--pink) 45%,var(--blue) 100%); opacity:.9; }
+  .sun::after { content:''; position:absolute; inset:50% 0 0 0; border-radius:0 0 170px 170px;
+    background:repeating-linear-gradient(180deg, transparent 0, transparent 10px, var(--bg) 10px, var(--bg) 16px); }
+  .floor { position:absolute; left:0; right:0; bottom:0; height:180px; overflow:hidden; pointer-events:none; }
+  .floor::before { content:''; position:absolute; left:-50%; right:-50%; bottom:0; height:300px;
+    background-image:linear-gradient(var(--pink) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--pink) 1.5px, transparent 1.5px);
+    background-size:60px 40px; transform:perspective(260px) rotateX(62deg); transform-origin:bottom; opacity:.35; }
+
+  .shot { position:relative; }
+  .shot::after { content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(77,107,255,.10), rgba(255,77,166,.14)); mix-blend-mode:screen; }
+
+  input, select { background:#0a0f3b; color:var(--ink); border:2px solid var(--blue); border-radius:6px; padding:.65rem 1rem; width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--pink); box-shadow:3px 3px 0 var(--pink); }
+  input::placeholder { color:#7f88d6; }
+
+  .reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.show { opacity:1; transform:none; }
+  @keyframes blink { 50% { opacity:0 } } .blink { animation:blink 1s steps(1) infinite; }
+  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} } .floaty { animation:floaty 4s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce){ .floaty,.blink{animation:none} .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<!-- ================= الشريط العلوي + الهيدر ================= -->
+<header class="sticky top-0 z-50 bg-night/95 backdrop-blur border-b-2 border-neon-pink">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="#home" class="flex items-center gap-3 min-w-0">
+      <span class="shrink-0 rounded-full bg-white p-0.5 border-2 border-neon-pink shadow-[3px_3px_0_#4d6bff]">
+        <img src="logo.png" alt="شعار مدارس الأندلس الخاصة" class="h-11 w-11 sm:h-12 sm:w-12 object-contain rounded-full"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+        <svg style="display:none" class="h-11 w-11 sm:h-12 sm:w-12" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#2f2b85"/><circle cx="32" cy="32" r="14" fill="#ff4da6"/>
+        </svg>
+      </span>
+      <div class="leading-tight min-w-0">
+        <div class="font-black text-white text-base sm:text-xl truncate">مدارس الأندلس الخاصة</div>
+        <div class="text-[11px] sm:text-sm text-neon-pink2 truncate">تربية النشء وتميز النجاح</div>
+      </div>
+    </a>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <a id="topPhone" href="tel:+249912791155" dir="ltr" class="hidden md:flex items-center gap-2 text-sm text-mute hover:text-neon-pink tech">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+        <span id="phoneText">+249 91 279 1155</span>
+      </a>
+      <a href="#contact" class="btn btn-pink text-sm !py-2 !px-4 sm:!px-5">سجّل الآن ◂</a>
+    </div>
+  </div>
+  <nav class="border-t border-neon-blue/40" aria-label="القائمة الرئيسية">
+    <div class="max-w-6xl mx-auto px-4 nav-scroll overflow-x-auto">
+      <ul class="flex items-center gap-1 sm:gap-6 whitespace-nowrap text-sm font-bold text-mute">
+        <li><a href="#home" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">الرئيسية</a></li>
+        <li><a href="#about" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">عن المدرسة</a></li>
+        <li><a href="#stages" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">المراحل الدراسية</a></li>
+        <li><a href="#contact" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">القبول والتسجيل</a></li>
+        <li><a href="#news" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">الأنشطة والأخبار</a></li>
+        <li><a href="#footer" class="nav-link block py-2.5 px-3 border-b-2 border-transparent hover:text-white">اتصل بنا</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ================= البانر الرئيسي ================= -->
+<section id="home" class="relative overflow-hidden">
+  <div class="sun -top-24 -right-20 hidden sm:block"></div>
+  <div class="floor"></div>
+  <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-12 items-center relative">
+    <div class="reveal">
+      <span class="tech inline-flex items-center gap-2 border-2 border-neon-pink text-neon-pink2 text-[11px] sm:text-xs font-bold px-3 py-1.5 rounded mb-5 bg-night/70">
+        <span class="w-2 h-2 bg-neon-pink blink"></span> ADMISSION OPEN · التسجيل مفتوح
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-black leading-[1.4] text-white h-shadow">
+        شمس الأندلس <br><span class="glow-text" style="text-shadow:none">أشرقت من جديد</span>
+      </h1>
+      <p class="mt-6 text-mute text-base sm:text-lg leading-8 max-w-lg">
+        مدارس الأندلس الخاصة – المرحلة الثانوية بكوستي. بيئة تعليمية ممتازة، وكادر متميز، ورحلة تصنع مع كل جيل طالباً متفوقاً.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#contact" class="btn btn-pink">التسجيل والقبول ◂</a>
+        <a href="#about" class="btn btn-ghost">تعرّف على المدرسة</a>
+      </div>
+      <div class="mt-8 pt-6 border-t-2 border-dashed border-neon-blue/50 flex flex-wrap gap-x-7 gap-y-3 text-sm text-ink">
+        <span class="flex items-center gap-2"><b class="text-neon-pink">■</b>بيئة مدرسية ممتازة</span>
+        <span class="flex items-center gap-2"><b class="text-neon-blue">■</b>59 معلماً ومعلمة</span>
+        <span class="flex items-center gap-2"><b class="text-neon-pink">■</b>نحو 1000 طالب</span>
+      </div>
+    </div>
+
+    <div class="reveal order-first md:order-last">
+      <div class="relative max-w-md mx-auto">
+        <div class="win hover-pop">
+          <div class="win-bar"><i></i><i></i><i></i><span>ANDALUS_SCHOOL.EXE</span></div>
+          <div class="shot"><img src="images/assembly.jpg" alt="الطابور الصباحي لطلاب مدارس الأندلس" class="w-full aspect-[4/3.6] object-cover" loading="eager"></div>
+        </div>
+        <div class="floaty absolute -bottom-6 -left-3 sm:-left-8 win alt px-4 py-3 flex items-center gap-3">
+          <div class="tech text-2xl font-black text-neon-pink">88%</div>
+          <div class="text-xs text-mute leading-5">نسبة<br>النجاح</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= عن المدرسة ================= -->
+<section id="about" class="py-16">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="win reveal">
+      <div class="win-bar"><i></i><i></i><i></i><span>ABOUT.TXT</span></div>
+      <div class="p-6 sm:p-10 text-center">
+        <div class="tag">// 01 — ABOUT</div>
+        <h2 class="mt-2 text-3xl font-black text-white">عن مدارس الأندلس</h2>
+        <p class="mt-5 text-mute leading-9 text-lg">
+          شمس الأندلس أشرقت من جديد مع كل جيل. نحن مدرسة خاصة للمرحلة الثانوية في كوستي، نؤمن بأن التربية والتعليم يسيران معاً؛
+          فنقدّم تعليماً متميزاً يجمع بين التحصيل الأكاديمي وبناء الشخصية والقيم، في بيئة مدرسية ممتازة، بمبانٍ ومساحات خضراء وساحات للطلاب،
+          وكادر من 59 معلماً ومعلمة يتابعون الطلاب بالتعاون مع أولياء الأمور.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= المراحل الدراسية ================= -->
+<section id="stages" class="py-16 bg-panel/40 border-y-2 border-dashed border-neon-blue/40">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center reveal">
+      <div class="tag">// 02 — STAGES</div>
+      <h2 class="mt-2 text-3xl font-black text-white">المراحل الدراسية</h2>
+      <p class="mt-2 text-mute">المرحلة الثانوية: ثلاث سنوات من التأسيس إلى التميز</p>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <article class="reveal win hover-pop text-center">
+        <div class="win-bar"><i></i><i></i><i></i><span>LEVEL_01</span></div>
+        <div class="p-6">
+          <div class="tech text-5xl font-black text-neon-pink">01</div>
+          <h3 class="mt-3 font-black text-lg text-white">الصف الأول الثانوي</h3>
+          <p class="mt-2 text-sm text-mute leading-7">بداية المرحلة الثانوية: تأسيس قوي ومهارات دراسية وانضباط.</p>
+        </div>
+      </article>
+      <article class="reveal win alt hover-pop text-center">
+        <div class="win-bar"><i></i><i></i><i></i><span>LEVEL_02</span></div>
+        <div class="p-6">
+          <div class="tech text-5xl font-black text-neon-sky">02</div>
+          <h3 class="mt-3 font-black text-lg text-white">الصف الثاني الثانوي</h3>
+          <p class="mt-2 text-sm text-mute leading-7">تعميق المعرفة وتنمية التفكير والتحليل ومتابعة مستمرة للمستوى.</p>
+        </div>
+      </article>
+      <article class="reveal win hover-pop text-center">
+        <div class="win-bar"><i></i><i></i><i></i><span>LEVEL_03</span></div>
+        <div class="p-6">
+          <div class="tech text-5xl font-black text-neon-pink">03</div>
+          <h3 class="mt-3 font-black text-lg text-white">الصف الثالث الثانوي</h3>
+          <p class="mt-2 text-sm text-mute leading-7">إعداد مركّز لامتحان الشهادة الثانوية بمراجعات ومتابعة فردية.</p>
+        </div>
+      </article>
+      <article class="reveal win alt hover-pop text-center flex flex-col" style="background:linear-gradient(160deg,#2a3fd6,#10164f)">
+        <div class="win-bar"><i></i><i></i><i></i><span>ENROLL.BAT</span></div>
+        <div class="p-6 flex-1 flex flex-col">
+          <div class="tech text-4xl font-black text-neon-pink2">▶</div>
+          <h3 class="mt-3 font-black text-lg text-white">سجّل ابنك الآن</h3>
+          <p class="mt-2 text-sm text-ink/80 leading-7 flex-1">المقاعد محدودة. احجز مقعد ابنك للعام الدراسي الجديد.</p>
+          <a href="#contact" class="btn btn-pink mt-4 !py-2">ابدأ التسجيل</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= لماذا مدرستنا ================= -->
+<section id="why" class="py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center reveal">
+      <div class="tag">// 03 — WHY US</div>
+      <h2 class="mt-2 text-3xl font-black text-white">لماذا مدارس الأندلس؟</h2>
+      <p class="mt-2 text-mute">مزايا تجعلنا الخيار الأول لأولياء الأمور والطلاب</p>
+    </div>
+    <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="features"></div>
+  </div>
+</section>
+
+<!-- ================= الإحصائيات ================= -->
+<section id="stats" class="py-14 border-y-2 border-neon-pink" style="background:linear-gradient(90deg,#2a3fd6,#10164f 50%,#7a1f5f)">
+  <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+    <div class="reveal win p-5">
+      <div class="tech text-3xl sm:text-4xl font-black text-neon-pink"><span class="count" data-to="1000" data-prefix="~" data-suffix="">0</span></div>
+      <div class="mt-2 font-bold text-white">طالب وطالبة</div>
+      <div class="text-xs text-mute mt-1">بيئة تعليمية ممتازة</div>
+    </div>
+    <div class="reveal win alt p-5">
+      <div class="tech text-3xl sm:text-4xl font-black text-neon-sky"><span class="count" data-to="59" data-suffix="">0</span></div>
+      <div class="mt-2 font-bold text-white">معلماً ومعلمة</div>
+      <div class="text-xs text-mute mt-1">كادر ذو خبرة وكفاءة</div>
+    </div>
+    <div class="reveal win p-5">
+      <div class="tech text-3xl sm:text-4xl font-black text-neon-pink"><span class="count" data-to="88" data-suffix="%">0</span></div>
+      <div class="mt-2 font-bold text-white">نسبة النجاح</div>
+      <div class="text-xs text-mute mt-1">تفوق أكاديمي مستمر</div>
+    </div>
+    <div class="reveal win alt p-5">
+      <div class="tech text-3xl sm:text-4xl font-black text-neon-sky"><span class="count" data-to="3" data-suffix="">0</span></div>
+      <div class="mt-2 font-bold text-white">صفوف ثانوية</div>
+      <div class="text-xs text-mute mt-1">أول وثاني وثالث ثانوي</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الأخبار والأنشطة ================= -->
+<section id="news" class="py-16">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center reveal">
+      <div class="tag">// 04 — NEWS</div>
+      <h2 class="mt-2 text-3xl font-black text-white">أخبار وأنشطة المدرسة</h2>
+      <p class="mt-2 text-mute">لمحات من بيئة المدرسة ومرافقها وخدماتها</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-8" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ================= التواصل والتسجيل ================= -->
+<section id="contact" class="py-16 bg-panel/40 border-t-2 border-dashed border-neon-blue/40">
+  <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-start">
+    <div class="reveal">
+      <div class="tag">// 05 — ENROLL</div>
+      <h2 class="mt-2 text-3xl font-black text-white">القبول والتسجيل</h2>
+      <div class="w-16 h-1 bg-neon-pink mt-3"></div>
+      <p class="mt-5 text-mute leading-8">املأ البيانات وسيصلنا طلبك مباشرة عبر الواتساب، وسنتواصل معك لإكمال إجراءات التسجيل.</p>
+      <ul class="mt-6 space-y-3 text-ink">
+        <li class="flex items-center gap-3"><span class="w-8 h-8 border-2 border-neon-pink text-neon-pink flex items-center justify-center rounded">✓</span>الصفوف المتاحة: أول، ثاني، وثالث ثانوي</li>
+        <li class="flex items-center gap-3"><span class="w-8 h-8 border-2 border-neon-pink text-neon-pink flex items-center justify-center rounded">✓</span>المقاعد محدودة لكل صف</li>
+        <li class="flex items-center gap-3"><span class="w-8 h-8 border-2 border-neon-pink text-neon-pink flex items-center justify-center rounded">✓</span>التسجيل في مكتب كوستي</li>
+      </ul>
+    </div>
+    <form id="regForm" class="reveal win alt">
+      <div class="win-bar"><i></i><i></i><i></i><span>REGISTER.FORM</span></div>
+      <div class="p-6 space-y-4">
+        <div><label for="pName" class="block text-sm font-bold mb-1">اسم ولي الأمر</label><input id="pName" required placeholder="الاسم الكامل"></div>
+        <div><label for="sName" class="block text-sm font-bold mb-1">اسم الطالب</label><input id="sName" required placeholder="اسم الطالب"></div>
+        <div><label for="grade" class="block text-sm font-bold mb-1">الصف المطلوب</label>
+          <select id="grade"><option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option></select></div>
+        <div><label for="pPhone" class="block text-sm font-bold mb-1">رقم الهاتف</label><input id="pPhone" type="tel" dir="ltr" class="text-right" placeholder="+249 ..."></div>
+        <button type="submit" class="btn btn-pink w-full">إرسال عبر الواتساب ◂</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= الفوتر ================= -->
+<footer id="footer" class="bg-night border-t-2 border-neon-pink">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="logo.png" alt="شعار مدارس الأندلس الخاصة" class="h-14 w-14 object-contain bg-white rounded-full p-0.5 border-2 border-neon-pink" onerror="this.style.display='none'">
+        <div class="font-black text-lg leading-snug text-white">مدارس الأندلس الخاصة</div>
+      </div>
+      <p class="mt-4 text-sm text-mute leading-7">تربية النشء وتميز النجاح<br>شمس الأندلس أشرقت من جديد مع كل جيل.</p>
+    </div>
+    <div>
+      <h4 class="font-black mb-4 text-neon-pink">روابط سريعة</h4>
+      <ul class="space-y-2 text-sm text-mute">
+        <li><a class="hover:text-white" href="#about">▸ عن المدرسة</a></li>
+        <li><a class="hover:text-white" href="#stages">▸ المراحل الدراسية</a></li>
+        <li><a class="hover:text-white" href="#contact">▸ القبول والتسجيل</a></li>
+        <li><a class="hover:text-white" href="#news">▸ الأخبار والأنشطة</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-black mb-4 text-neon-pink">تواصل معنا</h4>
+      <ul class="space-y-3 text-sm text-mute">
+        <li class="flex items-start gap-2"><span>📍</span><span>مكتب كوستي</span></li>
+        <li class="flex items-center gap-2"><span>📞</span><a id="footPhone" dir="ltr" href="tel:+249912791155" class="hover:text-white tech">+249 91 279 1155</a></li>
+        <li><a id="waLink" target="_blank" rel="noopener" href="#" class="btn bg-green-500 text-white !py-2 shadow-[3px_3px_0_#4d6bff]">واتساب</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-black mb-4 text-neon-pink">موقعنا على الخريطة</h4>
+      <a href="https://www.google.com/maps/search/?api=1&query=Kosti+Sudan" target="_blank" rel="noopener" class="block win relative h-32 group">
+        <svg viewBox="0 0 200 120" class="w-full h-full" aria-hidden="true">
+          <rect width="200" height="120" fill="#10164f"/>
+          <path d="M0 80 L200 40 M0 30 L200 100 M60 0 V120 M130 0 V120" stroke="#4d6bff" stroke-width="2" opacity=".7"/>
+          <path d="M100 30c-10 0-17 7-17 17 0 13 17 30 17 30s17-17 17-30c0-10-7-17-17-17z" fill="#ff4da6"/>
+          <circle cx="100" cy="47" r="6" fill="#070a2e"/>
+        </svg>
+        <span class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-neon-pink text-night text-xs font-black px-3 py-1 rounded whitespace-nowrap">عرض على خرائط Google</span>
+      </a>
+    </div>
+  </div>
+  <div class="border-t border-neon-blue/40">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-center text-xs text-mute">
+      جميع الحقوق محفوظة © <span id="year">2026</span> مدارس الأندلس الخاصة
+    </div>
+  </div>
+</footer>
+
+<a id="waFloat" href="#" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"
+   class="fixed bottom-5 left-5 z-[60] w-14 h-14 rounded-lg bg-green-500 hover:bg-green-400 border-2 border-white shadow-[4px_4px_0_#ff4da6] flex items-center justify-center text-white transition">
+  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10 10 0 1 1 22 12c0 5.5-4.5 10-10 10z"/></svg>
+</a>
+
+<script>
+/* ============ إعدادات قابلة للتعديل ============ */
+const SCHOOL_NAME = 'مدارس الأندلس الخاصة';
+const PHONE_DISPLAY = '+249 91 279 1155';
+const WHATSAPP_NUMBER = '249912791155';
+
+const FEATURES = [
+  { t:'بيئة مدرسية ممتازة', d:'مبانٍ وساحات ومساحات خضراء ومظلات جلوس تهيّئ جواً مريحاً للتعلّم.', i:'<path d="M12 22V12M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zM12 14c3 0 5-2 5-5-3 0-5 2-5 5z"/>' },
+  { t:'كادر تعليمي متميز', d:'59 معلماً ومعلمة من ذوي الخبرة والكفاءة يتابعون كل طالب.', i:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>' },
+  { t:'تربية وقيم', d:'شعارنا تربية النشء وتميز النجاح: نبني الشخصية والأخلاق مع التحصيل.', i:'<path d="M12 21s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/>' },
+  { t:'شراكة وتواصل مستمر', d:'تواصل دائم مع أولياء الأمور لمتابعة مستوى الطالب أولاً بأول.', i:'<path d="M21 12a8 8 0 0 1-12 7l-5 2 2-5a8 8 0 1 1 15-4z"/>' },
+  { t:'مواصلات للطلاب', d:'حافلات مدرسية لنقل الطلاب بأمان وراحة.', i:'<rect x="3" y="5" width="18" height="12" rx="2"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M3 11h18"/>' },
+  { t:'نتائج مشرّفة', d:'نسبة نجاح 88% وتفوق أكاديمي يتجدد مع كل دفعة.', i:'<path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/>' }
+];
+
+const NEWS = [
+  { tag:'بيئة المدرسة', img:'images/garden.jpg',  alt:'ساحة المدرسة والمساحات الخضراء', t:'مساحات خضراء وساحات منظمة تمنح الطلاب بيئة هادئة ومريحة', f:'GARDEN.JPG' },
+  { tag:'المرافق',      img:'images/seating.jpg', alt:'مظلات الجلوس والاستراحة', t:'مظلات جلوس وأشجار ظليلة لاستراحة الطلاب بين الحصص', f:'SHADE.JPG' },
+  { tag:'النقل',        img:'images/buses.jpg',   alt:'حافلات المدرسة', t:'حافلات مدرسية لنقل الطلاب من وإلى المدرسة بكل أمان', f:'BUSES.JPG' }
+];
+
+document.getElementById('features').innerHTML = FEATURES.map((f,k) => `
+  <article class="reveal win ${k%2?'alt':''} hover-pop">
+    <div class="win-bar"><i></i><i></i><i></i><span>FEATURE_0${k+1}</span></div>
+    <div class="p-6 text-center">
+      <div class="w-14 h-14 mx-auto rounded border-2 ${k%2?'border-neon-blue text-neon-sky':'border-neon-pink text-neon-pink'} flex items-center justify-center">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">${f.i}</svg>
+      </div>
+      <h3 class="mt-4 font-black text-white">${f.t}</h3>
+      <p class="mt-2 text-sm text-mute leading-7">${f.d}</p>
+    </div>
+  </article>`).join('');
+
+document.getElementById('newsGrid').innerHTML = NEWS.map((n,k) => `
+  <article class="reveal win ${k%2?'alt':''} hover-pop">
+    <div class="win-bar"><i></i><i></i><i></i><span>${n.f}</span></div>
+    <div class="shot"><img src="${n.img}" alt="${n.alt}" loading="lazy" class="w-full h-44 object-cover"></div>
+    <div class="p-5">
+      <span class="inline-block text-xs font-black px-3 py-1 rounded bg-neon-pink text-night">${n.tag}</span>
+      <h3 class="mt-3 font-bold text-white leading-8">${n.t}</h3>
+    </div>
+  </article>`).join('');
+
+/* ============ الهاتف والواتساب ============ */
+const waBase = 'https://wa.me/' + WHATSAPP_NUMBER;
+document.getElementById('phoneText').textContent = PHONE_DISPLAY;
+document.getElementById('footPhone').textContent = PHONE_DISPLAY;
+const msg = encodeURIComponent('السلام عليكم، أرغب في الاستفسار عن التسجيل في ' + SCHOOL_NAME + ' (المرحلة الثانوية)');
+document.getElementById('waLink').href = waBase + '?text=' + msg;
+document.getElementById('waFloat').href = waBase + '?text=' + msg;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('regForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const text = `طلب تسجيل جديد - ${SCHOOL_NAME}\n` +
+    `ولي الأمر: ${document.getElementById('pName').value}\n` +
+    `الطالب: ${document.getElementById('sName').value}\n` +
+    `الصف: ${document.getElementById('grade').value}\n` +
+    `الهاتف: ${document.getElementById('pPhone').value}`;
+  window.open(waBase + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
+
+/* ============ ظهور تدريجي + عدّاد الأرقام ============ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('show');
+    en.target.querySelectorAll?.('.count').forEach(animate);
+    io.unobserve(en.target);
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+function animate(el) {
+  const to = +el.dataset.to, suf = el.dataset.suffix || '', pre = el.dataset.prefix || '', t0 = performance.now(), dur = 1400;
+  (function step(t) {
+    const p = Math.min((t - t0) / dur, 1);
+    el.textContent = pre + Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en') + (p === 1 ? suf : '');
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ============ تمييز الرابط النشط ============ */
+const links = [...document.querySelectorAll('.nav-link')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 170;
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+}, { passive: true });
+</script>
+</body>
+</html>
